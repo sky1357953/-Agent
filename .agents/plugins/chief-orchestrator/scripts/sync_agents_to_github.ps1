@@ -90,13 +90,55 @@ foreach ($plugin in $plugins) {
     }
 }
 
-# 產生 Repo 根目錄 README.md 與 AGENTS.md（方便遠端自動理解編制與呼叫）
+# 產生 Repo 根目錄 README.md 與 AGENTS.md（含動態解析 agent-registry.md 產生的「一句話叫人速查表」）
+$quickRows = New-Object System.Collections.Generic.List[string]
+$quickRows.Add("| 統籌中樞 | **總長** | ``chief-orchestrator`` | 不確定找誰、要點名、跨組協作、納編新 Agent 或問題歸因 |")
+if (Test-Path $RegistryPath) {
+    $regLines = Get-Content -Path $RegistryPath -Encoding UTF8
+    $curDept = "未分類"
+    $curName = ""
+    $curId = ""
+    $curRole = ""
+    function Flush-QuickRow {
+        if ($script:curName -and $script:curId -and $script:curRole) {
+            $cleanRole = ($script:curRole -replace '\*\*', '' -replace '\|', '／').Trim()
+            $script:quickRows.Add("| $script:curDept | **$script:curName** | ``$script:curId`` | $cleanRole |")
+        }
+        $script:curName = ""; $script:curId = ""; $script:curRole = ""
+    }
+    foreach ($line in $regLines) {
+        if ($line -match '^##\s+.*【([^】]+)】') {
+            Flush-QuickRow
+            $curDept = $Matches[1].Trim()
+        } elseif ($line -match '^##\s+') {
+            Flush-QuickRow
+            if ($line -match '待觀察|拓撲|雲端同步') { $curDept = "" }
+        } elseif ($curDept -and $line -match '^###\s+\d+\.\s+([^（(]+)[（(]\x60([^\x60]+)\x60') {
+            Flush-QuickRow
+            $curName = $Matches[1].Trim()
+            $curId = $Matches[2].Trim()
+        } elseif ($curName -and $line -match '^-\s+\*\*核心定位\*\*：\s*(.+)$') {
+            $curRole = $Matches[1].Trim()
+        }
+    }
+    Flush-QuickRow
+}
+$quickTable = (@(
+    "| 部門 | 喊法（名稱） | 代號 | 什麼時候找他 |",
+    "| :--- | :--- | :--- | :--- |"
+) + @($quickRows)) -join "`n"
+
 $pluginBullets = ($plugins | ForEach-Object { "- ``$_``" }) -join "`n"
 $skillBullets  = ($skillNames | Sort-Object | ForEach-Object { "- ``$_``" }) -join "`n"
 $readmeLines = @(
     "# -Agent",
     "",
     "私人用 Agent 雲端同步倉庫（由本機『總長』``chief-orchestrator`` 自動同步維護）。",
+    "",
+    "## 一句話叫人速查表（自動由 ``agent-registry.md`` 產生）",
+    $quickTable,
+    "",
+    "> 忘記有誰時，永遠只要喊 **「總長，幫我點名」** 或 **「總長，這個該找誰？」** 即可！",
     "",
     "## 目錄結構",
     "- ``.agents/skills/``：展開自全部 Agent 的技能（共 **$($skillNames.Count)** 項），供 Antigravity 遠端環境自動載入。",
@@ -125,6 +167,13 @@ $agentsLines = @(
     "",
     "本倉庫存放使用者的自訂 Agent 團隊（預設以**繁體中文為主**輸出）。",
     "",
+    "## 一句話叫人速查表（自動由 ``agent-registry.md`` 產生）",
+    $quickTable,
+    "",
+    "## 主動提醒規則",
+    "- 若使用者問「點名 / 有哪些 Agent / 速查表 / 該找誰」，請即時讀取 ``.agents/skills/agent-orchestration/references/agent-registry.md`` 並以表格列出最新全員。",
+    "- 若使用者的需求明顯對應名冊中某位 Agent 的專長但未點名，請於回覆開頭簡短提示：``💡 這個任務也可以直接喊『<名稱>』（<簡短專長>）``。",
+    "",
     "## 快速索引",
     "- **總長（``chief-orchestrator``）**：``.agents/plugins/chief-orchestrator/agents/chief-orchestrator.md``",
     "- **全體名冊與邊界**：``.agents/skills/agent-orchestration/references/agent-registry.md``",
@@ -133,7 +182,7 @@ $agentsLines = @(
     "## 旗下外掛位置",
     $pluginPathBullets,
     "",
-    "> 在遠端環境使用時，可直接啟用 ``.agents/skills/`` 內對應技能；需要完整角色人設或限制條件時，請一併讀取 ``.agents/plugins/<plugin>/agents/*.md``。"
+    "> 在遠端環境使用時，可直接啟用 ``.agents/skills/`` 內對應技能或直接喊名稱；需要完整角色人設或限制條件時，請一併讀取 ``.agents/plugins/<plugin>/agents/*.md``。"
 )
 $agentsContent = ($agentsLines -join "`n") + "`n"
 $desiredFiles["AGENTS.md"] = [System.Text.Encoding]::UTF8.GetBytes($agentsContent)

@@ -2,6 +2,18 @@
 
 私人用 Agent 雲端同步倉庫（由本機『總長』`chief-orchestrator` 自動同步維護）。
 
+## 一句話叫人速查表（自動由 `agent-registry.md` 產生）
+| 部門 | 喊法（名稱） | 代號 | 什麼時候找他 |
+| :--- | :--- | :--- | :--- |
+| 統籌中樞 | **總長** | `chief-orchestrator` | 不確定找誰、要點名、跨組協作、納編新 Agent 或問題歸因 |
+| 文案與美術組 | **文案** | `copywriter` | 負責生圖／改圖提示詞、特效文字描述與魔法咒語撰寫；提示詞交給同組 `art-master` 生圖。 |
+| 文案與美術組 | **美工大大** | `art-master` | 接收 `文案` 提示詞生圖／改圖、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、`256×256` 技能圖標、正俯視戰鬥地圖。 |
+| 文案與美術組 | **2D小特** | `vfx-2d-artist` | 純 2D 動態特效製作與 VP9 透明 `.webm` 渲染（嚴格不含任何 3D 特效技能）。 |
+| 工程組 | **FVTT 裝配師** | `fvtt-assembler` | Sequencer 巨集撰寫、Automated Animations / Token Magic FX 觸發設定、`Data/特效/` 命名與自訂模組封裝（`module.json`＋`Sequencer.Database` 註冊）、實機測試清單。 |
+| 工程組 | **FVTT 工程師** | `fvtt-engineer` | 專責處理 FVTT 內的各種問題——F12 主控台紅字除錯、模組衝突與 V12–V14 相容性、Canvas / WebGL / WebM 黑底與透明異常、效能掉幀、連線環境與世界資料健檢修復。 |
+
+> 忘記有誰時，永遠只要喊 **「總長，幫我點名」** 或 **「總長，這個該找誰？」** 即可！
+
 ## 目錄結構
 - `.agents/skills/`：展開自全部 Agent 的技能（共 **8** 項），供 Antigravity 遠端環境自動載入。
 - `.agents/plugins/`：完整 Agent 外掛鏡像（共 **6** 個外掛，含 `agents/*.md`、`plugin.json`、`assets/logo.svg`、`scripts/`）。

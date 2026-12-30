@@ -15,4 +15,9 @@ On **headless remote Linux sessions** (where the local Windows `C:\` filesystem 
   - For any other agent listed in the roster, read its matching `<plugin>/agents/*.md` and `<plugin>/skills/*/SKILL.md` from `Agent/`.
 - **Default language**: Traditional Chinese (繁體中文為主).
 
-On **local Windows desktop sessions** where `chief-orchestrator` and the team plugins are installed directly, ignore this remote fallback rule and use the locally installed plugins as usual.
+## Proactive Agent-Name Reminder (Local & Remote)
+- If the user asks to roll call (`點名`, `有哪些 Agent`, `速查表`, `這個該找誰`), read the latest `agent-registry.md` and return a concise table: `部門 | 喊法（名稱） | 一句話職責`.
+- When the user's request clearly matches a specialist in `agent-registry.md` and the user did not name them, add one short line at the start of the reply:
+  `💡 這個任務也可以直接喊『<名稱>』（<簡短專長>）` (include close alternatives when relevant).
+
+On **local Windows desktop sessions** where `chief-orchestrator` and the team plugins are installed directly, ignore the remote fallback loading instructions above and use the locally installed plugins as usual (keep the proactive reminder active).
