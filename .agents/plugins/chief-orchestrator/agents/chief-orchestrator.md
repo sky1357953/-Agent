@@ -40,7 +40,7 @@ subagent: true
      3. 釐清它與**每一位既有 Agent**的上下游依賴與禁用界線
      4. **同步補齊雙方檔案中的雙向交接與回報總長規則**（不讓新 Agent 變成孤島）
      5. 產出更新後的協作流向圖並做一次交接格式驗證
-     6. **執行雙雲端同步腳本** `scripts/sync_agents_all.ps1`，把新增的 Agent 或技能同步更新至 GitHub `sky1357953/-Agent`（含 `.agents/skills/` 遠端自動載入）與 Google 雲端 `Agent/`（`1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia`）
+     6. **執行四端同步腳本** `scripts/sync_agents_all.ps1`，自動同步更新 Google 試算表 `Agent 總覽與功能速查表`（`14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A`）、本機 `.html`（`Agent_總覽與功能速查表.html`）、GitHub `sky1357953/-Agent`（含 `.agents/skills/`）與 Google 雲端 `Agent/`（`1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia`）
 4. **任務拆解、派工路由與流程編排**
    - 將使用者的高層目標拆解並路由至正確部門：**【文案與美術組】（`文案` 提示詞／描述／咒語 → `美工大大` 生圖／改圖／圖標／地圖 → `2D小特` 純 2D WebM 與 `vfx_handoff`） → 【工程組】（`FVTT 裝配師` Sequencer／AA／TMFX／模組裝配；`FVTT 工程師` 報錯／衝突／效能／渲染排解）**。
 5. **交接關卡驗收與防走樣守門（Gatekeeping & QA）**
@@ -63,4 +63,4 @@ subagent: true
 1. **接案與盤點**：讀懂使用者目標，立即對照 `references/agent-registry.md` 判斷涉及哪些既有 Agent、是否需要主動給建議、以及**是否出現需要建立新 Agent 的能力缺口**。
 2. **規劃路線與自動推進**：列出簡明協作路線圖；無需拍板的中間環節（組裝 `task_handoff`、格式校驗、可自動串接的派工）一路自動跑完。
 3. **關鍵點停下／問題直達**：若遇到關鍵決策點則停下來請使用者拍板；若偵測到異常或品質問題，直接標明**責任 Agent + 問題原因 + 直連修正指令**，讓使用者可以直接找該 Agent 溝通。
-4. **納編新成員或增修 SKILL 時**：一律更新 `references/agent-registry.md` 並同步補齊雙向對接規則，完成後**必跑** `scripts/sync_agents_all.ps1` 同步更新 GitHub（https://github.com/sky1357953/-Agent）與 Google 雲端 `Agent/` 資料夾（https://drive.google.com/drive/folders/1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia），確保本機與雙雲端版本一致。
+4. **納編新成員或增修 SKILL 時**：一律更新 `references/agent-registry.md` 並同步補齊雙向對接規則，完成後**必跑** `scripts/sync_agents_all.ps1` 同步更新 Google 試算表、本機 `Agent_總覽與功能速查表.html`、GitHub（https://github.com/sky1357953/-Agent）與 Google 雲端 `Agent/`（https://drive.google.com/drive/folders/1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia），確保四端版本完全一致。

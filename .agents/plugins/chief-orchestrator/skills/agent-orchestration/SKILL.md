@@ -94,9 +94,9 @@ task_handoff:
 3. **拓撲分析**：逐一檢查它與**每一位既有 Agent**的上下游交接關係。
 4. **雙向接線**：同步修改「新 Agent 的檔案」與「所有相關既有 Agent 的檔案」（含回報總長規則與 `task_handoff` 對應欄位）。
 5. **驗證與回報**：確認所有 `plugin.json` 解析正確、畫出最新協作流向圖，並示範一則端對端 `task_handoff` 範例。
-6. **雙雲端同步（必跑）**：執行統一同步腳本，將更新後的 Agent 與技能完整同步至 **GitHub `sky1357953/-Agent`**（自動展開 `.agents/skills/` 供遠端自動載入）與 **Google 雲端 `Agent/`** 資料夾（`1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia`）：
+6. **四端同步（必跑：試算表＋本機 HTML＋GitHub＋Google Drive）**：執行統一同步腳本，自動將更新後的 Agent 與技能同步至 **Google 試算表**（`14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A`）、**本機瀏覽器版 `.html`**（`Agent_總覽與功能速查表.html`）、**GitHub `sky1357953/-Agent`**（自動展開 `.agents/skills/`）與 **Google 雲端 `Agent/`** 資料夾（`1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia`）：
    ```powershell
    pwsh -ExecutionPolicy Bypass -File "C:\Users\傅宗昱\.gemini\config\plugins\chief-orchestrator\scripts\sync_agents_all.ps1"
    ```
 
-> **常態同步規則**：不僅是新增 Agent，**每次新增、修改或補充任何旗下 Agent 的 `SKILL.md`、`agents/*.md`、`references/*`、`plugin.json` 或設定檔後**，一律執行 `sync_agents_all.ps1` 同時更新 GitHub（https://github.com/sky1357953/-Agent）與 Google Drive `Agent/`（https://drive.google.com/drive/folders/1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia）。
+> **常態同步規則**：不僅是新增 Agent，**每次新增、修改或補充任何旗下 Agent 的 `SKILL.md`、`agents/*.md`、`references/*`、`plugin.json` 或設定檔後**，一律執行 `sync_agents_all.ps1` 同步更新上述四處（試算表、本機 `.html`、GitHub、Google Drive）。

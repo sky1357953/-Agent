@@ -55,11 +55,14 @@
 
 ---
 
-## 五、雙雲端同步目標（GitHub ＋ Google Drive）
+## 五、四端同步目標（試算表 ＋ 本機 HTML ＋ GitHub ＋ Google Drive）
+- **Google 試算表（`Agent 總覽與功能速查表`）**：https://docs.google.com/spreadsheets/d/14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A/edit（ID：`14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A`，分頁：`Agent 名冊`）
+- **本機離線速查表（`.html`，免 Excel）**：`C:\Users\傅宗昱\.gemini\antigravity\plugin_data\chief-orchestrator\Agent_總覽與功能速查表.html`
+  - 腳本：`scripts/sync_agent_sheet.ps1`（自動由本名冊動態產生並同時更新 Google 試算表與本機 `.html`）
 - **GitHub Repo（遠端 `.agents/skills/` 自動載入）**：https://github.com/sky1357953/-Agent（`sky1357953/-Agent`，分支 `main`）
   - 腳本：`scripts/sync_agents_to_github.ps1`（自動同步 `.agents/plugins/` 與展開 `.agents/skills/`，並維護 `AGENTS.md` / `README.md`）
 - **Google 雲端資料夾**：`Agent/`（ID：`1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia`）
   - 連結：https://drive.google.com/drive/folders/1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia
   - 腳本：`scripts/sync_agents_to_gdrive.ps1`
-- **一鍵雙同步腳本**：`C:\Users\傅宗昱\.gemini\config\plugins\chief-orchestrator\scripts\sync_agents_all.ps1`
-- **自動納管規則**：兩個同步腳本皆自動解析本名冊中所有 ``外掛目錄：`<dir>` `` 欄位並永遠包含 `chief-orchestrator`。每次新增 Agent 或新增／更新任何 Agent 的 `SKILL` 後，**必須立即執行 `sync_agents_all.ps1` 雙端同步**（遠端多出的檔案預設不自動刪除，僅提示）。
+- **一鍵四端同步腳本**：`C:\Users\傅宗昱\.gemini\config\plugins\chief-orchestrator\scripts\sync_agents_all.ps1`
+- **自動納管規則**：所有同步腳本皆自動解析本名冊中所有 ``外掛目錄：`<dir>` `` 與各 Agent 欄位，並永遠包含 `chief-orchestrator`。每次新增 Agent 或新增／更新任何 Agent 的 `SKILL` 後，**必須立即執行 `sync_agents_all.ps1` 四端同步**（遠端多出的檔案預設不自動刪除，僅提示）。

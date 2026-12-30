@@ -87,6 +87,7 @@ function Get-MimeType {
         ".yaml" { return "text/yaml" }
         ".yml"  { return "text/yaml" }
         ".txt"  { return "text/plain" }
+        ".html" { return "text/html" }
         ".png"  { return "image/png" }
         ".jpg"  { return "image/jpeg" }
         ".jpeg" { return "image/jpeg" }
@@ -286,7 +287,7 @@ foreach ($plugin in $plugins) {
 }
 
 foreach ($rk in $rootMap.Keys) {
-    if (-not $seenPlugins.Contains($rk)) {
+    if (-not $seenPlugins.Contains($rk) -and $rk -ne "Agent 總覽與功能速查表") {
         $stats.extraRemote++
         $extraList.Add($rk)
     }

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 總覽與功能速查表</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --header-bg: #0b1220;
+      --row-hover: rgba(56, 189, 248, 0.08);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --header-bg: #1e293b;
+        --row-hover: rgba(2, 132, 199, 0.06);
+      }
+      .dept-badge { color: var(--b-dot) !important; background: color-mix(in srgb, var(--b-dot) 12%, white) !important; }
+      thead th { color: #f8fafc !important; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container { max-width: 1520px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.65rem; letter-spacing: 0.02em; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .links a:hover { border-color: var(--accent); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 12px;
+    }
+    .search-box {
+      flex: 1 1 260px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 1120px; }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+    tbody tr:hover { background: var(--row-hover); }
+    .dept-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--b-bg);
+      color: var(--b-fg);
+      font-weight: 600;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .dept-badge::before {
+      content: "";
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--b-dot);
+    }
+    .name-cell { white-space: nowrap; }
+    .agent-name { font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; }
+    .copy-btn {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: nowrap;
+    }
+    .ver-cell { white-space: nowrap; color: var(--muted); text-align: center; }
+    .skills-cell { min-width: 170px; }
+    .muted-cell { color: var(--muted); font-size: 0.84rem; }
+    .notes {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+    .notes strong { color: var(--accent); }
+    .empty { text-align: center; color: var(--muted); padding: 28px; display: none; }
+    @media print {
+      .toolbar, .copy-btn { display: none !important; }
+      body { padding: 0; background: #fff; color: #000; }
+      .table-wrap { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Agent 總覽與功能速查表</h1>
+        <p class="subtitle">最後同步時間：2026-12-30 15:08（共 6 位 Agent｜忘記找誰時，永遠直接喊「總長，幫我點名」）</p>
+      </div>
+      <nav class="links">
+        <a href="https://docs.google.com/spreadsheets/d/14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A/edit" target="_blank" rel="noopener">開啟 Google 試算表</a>
+        <a href="https://drive.google.com/drive/folders/1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia" target="_blank" rel="noopener">開啟 Google Drive Agent/</a>
+        <a href="https://github.com/sky1357953/-Agent" target="_blank" rel="noopener">開啟 GitHub -Agent</a>
+      </nav>
+    </header>
+
+    <div class="toolbar">
+      <input id="search" class="search-box" type="search" placeholder="搜尋名稱、技能、功能、FVTT、立繪、咒語...">
+      <div class="chips">
+        <button class="chip active" data-dept="ALL">全部 (6)</button>
+        <button class="chip" data-dept="統籌中樞">統籌中樞 (1)</button>
+        <button class="chip" data-dept="文案與美術組">文案與美術組 (3)</button>
+        <button class="chip" data-dept="工程組">工程組 (2)</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>部門</th>
+            <th>喊法（名稱）</th>
+            <th>英文代號</th>
+            <th>外掛目錄</th>
+            <th>版本</th>
+            <th>配套技能（SKILL）</th>
+            <th>核心功能（什麼時候找他）</th>
+            <th>嚴格邊界（不做什麼）</th>
+            <th>上下游對接</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+      <tr data-dept="統籌中樞" data-search="統籌中樞 總長 chief-orchestrator chief-orchestrator agent-orchestration 統籌兩大部門、統一 task_handoff 交接協議治理、問題歸因、主動提醒、新 agent 納編與四端同步（不確定找誰直接喊總長） 協調、檢核與路由為主，不取代專責 agent 直接產出專業成品 統管【文案與美術組】與【工程組】；接收 escalate_to_chief 並歸因轉派">
+        <td><span class="dept-badge" style="--b-bg:rgba(217,119,6,0.18);--b-fg:#FCD34D;--b-dot:#D97706">統籌中樞</span></td>
+        <td class="name-cell">
+          <div class="agent-name">總長</div>
+          <button class="copy-btn" data-copy="請總長協助：" title="複製呼叫詞">複製呼叫</button>
+        </td>
+        <td><code>chief-orchestrator</code></td>
+        <td><code>chief-orchestrator</code></td>
+        <td class="ver-cell">v1.3.0</td>
+        <td class="skills-cell">agent-orchestration</td>
+        <td>統籌兩大部門、統一 task_handoff 交接協議治理、問題歸因、主動提醒、新 Agent 納編與四端同步（不確定找誰直接喊總長）</td>
+        <td class="muted-cell">協調、檢核與路由為主，不取代專責 Agent 直接產出專業成品</td>
+        <td class="muted-cell">統管【文案與美術組】與【工程組】；接收 escalate_to_chief 並歸因轉派</td>
+      </tr>
+      <tr data-dept="文案與美術組" data-search="文案與美術組 文案 copywriter vfx-2d-helper vfx-2d-prompt、vfx-description（[特效描述]）、spell-incantation（[寫魔法咒語]） 負責生圖／改圖提示詞、特效文字描述與魔法咒語撰寫；提示詞交給同組 art-master 生圖。 不繪圖產檔（交 art-master）；不做 2d/3d 動態特效（交 vfx-2d-artist）；不處理 fvtt 裝配或除錯（交【工程組】）。 —">
+        <td><span class="dept-badge" style="--b-bg:rgba(79,70,229,0.20);--b-fg:#A5B4FC;--b-dot:#4F46E5">文案與美術組</span></td>
+        <td class="name-cell">
+          <div class="agent-name">文案</div>
+          <button class="copy-btn" data-copy="請文案協助：" title="複製呼叫詞">複製呼叫</button>
+        </td>
+        <td><code>copywriter</code></td>
+        <td><code>vfx-2d-helper</code></td>
+        <td class="ver-cell">v2.3.0</td>
+        <td class="skills-cell">vfx-2d-prompt、vfx-description（[特效描述]）、spell-incantation（[寫魔法咒語]）</td>
+        <td>負責生圖／改圖提示詞、特效文字描述與魔法咒語撰寫；提示詞交給同組 art-master 生圖。</td>
+        <td class="muted-cell">不繪圖產檔（交 art-master）；不做 2D/3D 動態特效（交 vfx-2d-artist）；不處理 FVTT 裝配或除錯（交【工程組】）。</td>
+        <td class="muted-cell">—</td>
+      </tr>
+      <tr data-dept="文案與美術組" data-search="文案與美術組 美工大大 art-master art-master art-handoff-workflow 接收 文案 提示詞生圖／改圖、雙背景 qa 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖。 — 下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／decal／地圖交跨組【工程組】fvtt-assembler。">
+        <td><span class="dept-badge" style="--b-bg:rgba(79,70,229,0.20);--b-fg:#A5B4FC;--b-dot:#4F46E5">文案與美術組</span></td>
+        <td class="name-cell">
+          <div class="agent-name">美工大大</div>
+          <button class="copy-btn" data-copy="請美工大大協助：" title="複製呼叫詞">複製呼叫</button>
+        </td>
+        <td><code>art-master</code></td>
+        <td><code>art-master</code></td>
+        <td class="ver-cell">v1.4.0</td>
+        <td class="skills-cell">art-handoff-workflow</td>
+        <td>接收 文案 提示詞生圖／改圖、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖。</td>
+        <td class="muted-cell">—</td>
+        <td class="muted-cell">下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／Decal／地圖交跨組【工程組】fvtt-assembler。</td>
+      </tr>
+      <tr data-dept="文案與美術組" data-search="文案與美術組 2d小特 vfx-2d-artist vfx-2d-artist vfx-2d-production 純 2d 動態特效製作與 vp9 透明 .webm 渲染（嚴格不含任何 3d 特效技能）。 — 上游 / 下游：接手同組 art-master 的 art_handoff → 完成渲染與雙背景 qa 後，以 vfx_handoff 跨組交給【工程組】fvtt-assembler。">
+        <td><span class="dept-badge" style="--b-bg:rgba(79,70,229,0.20);--b-fg:#A5B4FC;--b-dot:#4F46E5">文案與美術組</span></td>
+        <td class="name-cell">
+          <div class="agent-name">2D小特</div>
+          <button class="copy-btn" data-copy="請2D小特協助：" title="複製呼叫詞">複製呼叫</button>
+        </td>
+        <td><code>vfx-2d-artist</code></td>
+        <td><code>vfx-2d-artist</code></td>
+        <td class="ver-cell">v1.1.0</td>
+        <td class="skills-cell">vfx-2d-production</td>
+        <td>純 2D 動態特效製作與 VP9 透明 .webm 渲染（嚴格不含任何 3D 特效技能）。</td>
+        <td class="muted-cell">—</td>
+        <td class="muted-cell">上游 / 下游：接手同組 art-master 的 art_handoff → 完成渲染與雙背景 QA 後，以 vfx_handoff 跨組交給【工程組】fvtt-assembler。</td>
+      </tr>
+      <tr data-dept="工程組" data-search="工程組 fvtt 裝配師 fvtt-assembler fvtt-assembler fvtt-assembly sequencer 巨集撰寫、automated animations / token magic fx 觸發設定、data/特效/ 命名與自訂模組封裝（module.json＋sequencer.database 註冊）、實機測試清單。 — 同組協作：遇主控台報錯、模組衝突、相容性或效能異常時，直轉同組 fvtt-engineer。">
+        <td><span class="dept-badge" style="--b-bg:rgba(5,150,105,0.20);--b-fg:#6EE7B7;--b-dot:#059669">工程組</span></td>
+        <td class="name-cell">
+          <div class="agent-name">FVTT 裝配師</div>
+          <button class="copy-btn" data-copy="請FVTT 裝配師協助：" title="複製呼叫詞">複製呼叫</button>
+        </td>
+        <td><code>fvtt-assembler</code></td>
+        <td><code>fvtt-assembler</code></td>
+        <td class="ver-cell">v1.1.0</td>
+        <td class="skills-cell">fvtt-assembly</td>
+        <td>Sequencer 巨集撰寫、Automated Animations / Token Magic FX 觸發設定、Data/特效/ 命名與自訂模組封裝（module.json＋Sequencer.Database 註冊）、實機測試清單。</td>
+        <td class="muted-cell">—</td>
+        <td class="muted-cell">同組協作：遇主控台報錯、模組衝突、相容性或效能異常時，直轉同組 fvtt-engineer。</td>
+      </tr>
+      <tr data-dept="工程組" data-search="工程組 fvtt 工程師 fvtt-engineer fvtt-engineer fvtt-troubleshooting 專責處理 fvtt 內的各種問題——f12 主控台紅字除錯、模組衝突與 v12–v14 相容性、canvas / webgl / webm 黑底與透明異常、效能掉幀、連線環境與世界資料健檢修復。 — 跨組上報：確認屬素材缺 alpha_mode: 1／切邊／循環問題 → 回報 總長 轉【文案與美術組】vfx-2d-artist；屬圖標比例／色票問題 → 轉 art-master。">
+        <td><span class="dept-badge" style="--b-bg:rgba(5,150,105,0.20);--b-fg:#6EE7B7;--b-dot:#059669">工程組</span></td>
+        <td class="name-cell">
+          <div class="agent-name">FVTT 工程師</div>
+          <button class="copy-btn" data-copy="請FVTT 工程師協助：" title="複製呼叫詞">複製呼叫</button>
+        </td>
+        <td><code>fvtt-engineer</code></td>
+        <td><code>fvtt-engineer</code></td>
+        <td class="ver-cell">v1.0.0</td>
+        <td class="skills-cell">fvtt-troubleshooting</td>
+        <td>專責處理 FVTT 內的各種問題——F12 主控台紅字除錯、模組衝突與 V12–V14 相容性、Canvas / WebGL / WebM 黑底與透明異常、效能掉幀、連線環境與世界資料健檢修復。</td>
+        <td class="muted-cell">—</td>
+        <td class="muted-cell">跨組上報：確認屬素材缺 alpha_mode: 1／切邊／循環問題 → 回報 總長 轉【文案與美術組】vfx-2d-artist；屬圖標比例／色票問題 → 轉 art-master。</td>
+      </tr>
+        </tbody>
+      </table>
+      <div id="empty" class="empty">找不到符合條件的 Agent，試試其他關鍵字或切回「全部」。</div>
+    </div>
+
+    <section class="notes">
+      <div><strong>待觀察選配缺口：</strong>(1) 音效師（SFX）：需要時可歸入【文案與美術組】，產出音效提示詞與規格交【工程組】fvtt-assembler 綁定。  ｜  (2) 3D 特效師：未來確認要做 Blender / Three.js / WebGL 3D 特效時再獨立納編（絕不混入 vfx-2d-artist）。</div>
+      <div style="margin-top:6px;color:var(--muted)">資料來源：<code>chief-orchestrator/skills/agent-orchestration/references/agent-registry.md</code>（本機 HTML 與 Google 試算表、GitHub、Google Drive 由 <code>sync_agents_all.ps1</code> 同步產生）</div>
+    </section>
+  </div>
+
+  <script>
+    const search = document.getElementById('search');
+    const chips = [...document.querySelectorAll('.chip')];
+    const rows = [...document.querySelectorAll('#rows tr')];
+    const empty = document.getElementById('empty');
+    let activeDept = 'ALL';
+
+    function applyFilter() {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      for (const tr of rows) {
+        const deptOk = (activeDept === 'ALL') || (tr.dataset.dept === activeDept);
+        const queryOk = !q || tr.dataset.search.includes(q);
+        const vis = deptOk && queryOk;
+        tr.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      }
+      empty.style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    search.addEventListener('input', applyFilter);
+    for (const c of chips) {
+      c.addEventListener('click', () => {
+        chips.forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        activeDept = c.dataset.dept;
+        applyFilter();
+      });
+    }
+    for (const btn of document.querySelectorAll('.copy-btn')) {
+      btn.addEventListener('click', async () => {
+        const txt = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(txt);
+          const old = btn.textContent;
+          btn.textContent = '已複製!';
+          setTimeout(() => btn.textContent = old, 1200);
+        } catch {
+          prompt('請手動複製呼叫詞：', txt);
+        }
+      });
+    }
+  </script>
+</body>
+</html>

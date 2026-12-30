@@ -6,7 +6,9 @@
 - **【文案與美術組】**：`文案`（`vfx-2d-helper`）→ `美工大大`（`art-master`）→ `2D小特`（`vfx-2d-artist`，純 2D）
 - **【工程組】**：`FVTT 裝配師`（`fvtt-assembler`）↔ `FVTT 工程師`（`fvtt-engineer`）
 
-## 雙雲端同步（GitHub ＋ Google Drive）
+## 四端同步（試算表 ＋ 本機 HTML ＋ GitHub ＋ Google Drive）
+- **Google 試算表**：[Agent 總覽與功能速查表](https://docs.google.com/spreadsheets/d/14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A/edit)
+- **本機離線速查表**：`C:\Users\傅宗昱\.gemini\antigravity\plugin_data\chief-orchestrator\Agent_總覽與功能速查表.html`（瀏覽器雙擊即開，免 Excel）
 - **GitHub Repo**：[-Agent](https://github.com/sky1357953/-Agent)（`.agents/skills/` 供遠端自動載入 ＋ `.agents/plugins/` 完整鏡像）
 - **Google 雲端資料夾**：[Agent/](https://drive.google.com/drive/folders/1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia)（ID：`1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia`）
-- **一鍵雙同步腳本**：`scripts/sync_agents_all.ps1`（每次新增 Agent 或新增／更新 Agent SKILL 時必跑）
+- **一鍵四端同步腳本**：`scripts/sync_agents_all.ps1`（每次新增 Agent 或新增／更新 Agent SKILL 時必跑）

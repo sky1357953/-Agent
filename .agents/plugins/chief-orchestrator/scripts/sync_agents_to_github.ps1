@@ -187,6 +187,11 @@ $agentsLines = @(
 $agentsContent = ($agentsLines -join "`n") + "`n"
 $desiredFiles["AGENTS.md"] = [System.Text.Encoding]::UTF8.GetBytes($agentsContent)
 
+$localHtmlPath = "C:\Users\傅宗昱\.gemini\antigravity\plugin_data\chief-orchestrator\Agent_總覽與功能速查表.html"
+if (Test-Path $localHtmlPath) {
+    $desiredFiles["Agent_總覽與功能速查表.html"] = [System.IO.File]::ReadAllBytes($localHtmlPath)
+}
+
 # 2.5 若指定 StageOnly，將全部檔案輸出至本機暫存鏡像資料夾供外部 gh api / git 推送
 if ($StageOnly) {
     if (Test-Path $StageDir) {
