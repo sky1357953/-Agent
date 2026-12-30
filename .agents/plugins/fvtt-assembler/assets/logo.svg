@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="55%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+    <linearGradient id="gearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- FVTT-style tabletop hex container with safe margin -->
+  <polygon points="64,16 104,39 104,89 64,112 24,89 24,39" fill="#0f172a" stroke="url(#hexGrad)" stroke-width="5"/>
+  <!-- Module / package blocks inside -->
+  <rect x="42" y="42" width="18" height="18" rx="4" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/>
+  <rect x="68" y="42" width="18" height="18" rx="4" fill="#a78bfa" stroke="#3b0764" stroke-width="2"/>
+  <rect x="42" y="68" width="18" height="18" rx="4" fill="#34d399" stroke="#064e3b" stroke-width="2"/>
+  <!-- Connection / Gear node -->
+  <circle cx="77" cy="77" r="10.5" fill="url(#gearGrad)" stroke="#78350f" stroke-width="2"/>
+  <circle cx="77" cy="77" r="4" fill="#0f172a"/>
+  <!-- Wiring lines -->
+  <line x1="60" y1="51" x2="68" y2="51" stroke="#e2e8f0" stroke-width="2.5"/>
+  <line x1="51" y1="60" x2="51" y2="68" stroke="#e2e8f0" stroke-width="2.5"/>
+  <line x1="60" y1="77" x2="66.5" y2="77" stroke="#e2e8f0" stroke-width="2.5"/>
+  <line x1="77" y1="60" x2="77" y2="66.5" stroke="#e2e8f0" stroke-width="2.5"/>
+</svg>

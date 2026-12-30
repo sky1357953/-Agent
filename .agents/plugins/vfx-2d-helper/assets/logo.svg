@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="paperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="penGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <!-- Prompt document card with safe margin -->
+  <rect x="26" y="18" width="66" height="84" rx="8" fill="url(#paperGrad)" stroke="#1e3a8a" stroke-width="3"/>
+  <!-- Prompt text lines -->
+  <line x1="38" y1="36" x2="78" y2="36" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <line x1="38" y1="50" x2="74" y2="50" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="38" y1="63" x2="66" y2="63" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="38" y1="76" x2="58" y2="76" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Sparkle quill / stylus -->
+  <g transform="rotate(-38 86 76)">
+    <rect x="81" y="42" width="10" height="44" rx="4" fill="url(#penGrad)" stroke="#1e3a8a" stroke-width="2"/>
+    <polygon points="81,86 91,86 86,100" fill="#fde68a" stroke="#78350f" stroke-width="1.8"/>
+  </g>
+  <!-- Small sparkle accent -->
+  <path d="M 98 24 L 100.2 30 L 106.2 32.2 L 100.2 34.4 L 98 40.4 L 95.8 34.4 L 89.8 32.2 L 95.8 30 Z" fill="#f59e0b" stroke="#92400e" stroke-width="0.8"/>
+</svg>

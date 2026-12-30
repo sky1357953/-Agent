@@ -1,0 +1,65 @@
+# 總長旗下 Agent 名冊與部門編制圖（Agent Registry）
+
+> **維護者**：`總長`（`chief-orchestrator` v1.3.0）
+> **現行編制**：兩大部門・共 **6 位 Agent**（含總長）。
+
+---
+
+## 一、【文案與美術組】
+
+### 1. 文案（`copywriter`｜外掛目錄：`vfx-2d-helper` v2.3.0）
+- **配套技能**：`vfx-2d-prompt`、`vfx-description`（`[特效描述]`）、`spell-incantation`（`[寫魔法咒語]`）
+- **核心定位**：負責生圖／改圖提示詞、特效文字描述與魔法咒語撰寫；提示詞交給同組 `art-master` 生圖。
+- **嚴格邊界**：不繪圖產檔（交 `art-master`）；不做 2D/3D 動態特效（交 `vfx-2d-artist`）；不處理 FVTT 裝配或除錯（交【工程組】）。
+
+### 2. 美工大大（`art-master`｜外掛目錄：`art-master` v1.4.0）
+- **配套技能**：`art-handoff-workflow`
+- **核心定位**：接收 `文案` 提示詞生圖／改圖、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、`256×256` 技能圖標、正俯視戰鬥地圖。
+- **下游**：動態層附 `art_handoff` 交同組 `vfx-2d-artist`；靜態實戰圖標／Decal／地圖交跨組【工程組】`fvtt-assembler`。
+
+### 3. 2D小特（`vfx-2d-artist`｜外掛目錄：`vfx-2d-artist` v1.1.0）
+- **配套技能**：`vfx-2d-production`
+- **核心定位**：**純 2D** 動態特效製作與 VP9 透明 `.webm` 渲染（嚴格不含任何 3D 特效技能）。
+- **上游 / 下游**：接手同組 `art-master` 的 `art_handoff` → 完成渲染與雙背景 QA 後，以 `vfx_handoff` 跨組交給【工程組】`fvtt-assembler`。
+
+---
+
+## 二、【工程組】
+
+### 4. FVTT 裝配師（`fvtt-assembler`｜外掛目錄：`fvtt-assembler` v1.1.0）
+- **配套技能**：`fvtt-assembly`
+- **核心定位**：Sequencer 巨集撰寫、Automated Animations / Token Magic FX 觸發設定、`Data/特效/` 命名與自訂模組封裝（`module.json`＋`Sequencer.Database` 註冊）、實機測試清單。
+- **同組協作**：遇主控台報錯、模組衝突、相容性或效能異常時，直轉同組 `fvtt-engineer`。
+
+### 5. FVTT 工程師（`fvtt-engineer`｜外掛目錄：`fvtt-engineer` v1.0.0）
+- **配套技能**：`fvtt-troubleshooting`
+- **核心定位**：專責處理 FVTT 內的各種問題——F12 主控台紅字除錯、模組衝突與 V12–V14 相容性、Canvas / WebGL / WebM 黑底與透明異常、效能掉幀、連線環境與世界資料健檢修復。
+- **跨組上報**：確認屬素材缺 `alpha_mode: 1`／切邊／循環問題 → 回報 `總長` 轉【文案與美術組】`vfx-2d-artist`；屬圖標比例／色票問題 → 轉 `art-master`。
+
+---
+
+## 三、待觀察選配缺口
+1. **音效師（SFX）**：需要時可歸入【文案與美術組】，產出音效提示詞與規格交【工程組】`fvtt-assembler` 綁定。
+2. **3D 特效師**：未來確認要做 Blender / Three.js / WebGL 3D 特效時再獨立納編（絕不混入 `vfx-2d-artist`）。
+
+---
+
+## 四、跨組對接拓撲
+
+- **`總長（chief-orchestrator）`** 統管：
+  - **【文案與美術組】**：`文案` → `美工大大` → `2D小特`
+  - **【工程組】**：`FVTT 裝配師` ↔ `FVTT 工程師`
+- **跨組交接通道**：
+  - `美工大大`（`256×256` 圖標 / Decal / 地圖）＋ `2D小特`（`vfx_handoff` / `.webm`）→ **`FVTT 裝配師`**
+  - **`FVTT 工程師`** 發現素材端缺陷／任何跨組衝突 → `escalate_to_chief` → **`總長`** 歸因轉派
+
+---
+
+## 五、雙雲端同步目標（GitHub ＋ Google Drive）
+- **GitHub Repo（遠端 `.agents/skills/` 自動載入）**：https://github.com/sky1357953/-Agent（`sky1357953/-Agent`，分支 `main`）
+  - 腳本：`scripts/sync_agents_to_github.ps1`（自動同步 `.agents/plugins/` 與展開 `.agents/skills/`，並維護 `AGENTS.md` / `README.md`）
+- **Google 雲端資料夾**：`Agent/`（ID：`1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia`）
+  - 連結：https://drive.google.com/drive/folders/1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia
+  - 腳本：`scripts/sync_agents_to_gdrive.ps1`
+- **一鍵雙同步腳本**：`C:\Users\傅宗昱\.gemini\config\plugins\chief-orchestrator\scripts\sync_agents_all.ps1`
+- **自動納管規則**：兩個同步腳本皆自動解析本名冊中所有 ``外掛目錄：`<dir>` `` 欄位並永遠包含 `chief-orchestrator`。每次新增 Agent 或新增／更新任何 Agent 的 `SKILL` 後，**必須立即執行 `sync_agents_all.ps1` 雙端同步**（遠端多出的檔案預設不自動刪除，僅提示）。

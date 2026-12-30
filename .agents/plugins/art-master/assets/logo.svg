@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="brushGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="crystalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="55%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer subtle frame ring with safe margin -->
+  <circle cx="64" cy="64" r="48" fill="none" stroke="#6366f1" stroke-width="2" opacity="0.45" stroke-dasharray="10 6"/>
+  <!-- 3D Isometric Crystal / Prism representing 2D/3D VFX -->
+  <polygon points="64,20 92,38 92,70 64,88 36,70 36,38" fill="url(#crystalGrad)" stroke="#1e3a8a" stroke-width="2.5" opacity="0.95"/>
+  <polygon points="64,20 92,38 64,54 36,38" fill="#f0f9ff" opacity="0.55"/>
+  <line x1="64" y1="54" x2="64" y2="88" stroke="#1e3a8a" stroke-width="2" opacity="0.65"/>
+  <line x1="36" y1="38" x2="64" y2="54" stroke="#1e3a8a" stroke-width="1.6" opacity="0.5"/>
+  <line x1="92" y1="38" x2="64" y2="54" stroke="#1e3a8a" stroke-width="1.6" opacity="0.5"/>
+  <!-- Diagonal Artisan Brush -->
+  <g transform="rotate(-38 68 78)">
+    <rect x="64" y="54" width="9" height="44" rx="4" fill="url(#brushGrad)" stroke="#78350f" stroke-width="1.8"/>
+    <rect x="63" y="45" width="11" height="10" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <path d="M 63 45 C 61 36, 65 28, 68.5 24 C 72 28, 76 36, 74 45 Z" fill="#f43f5e" stroke="#881337" stroke-width="1.5"/>
+  </g>
+  <!-- Sparkles -->
+  <path d="M 32 24 L 34.2 30 L 40.2 32.2 L 34.2 34.4 L 32 40.4 L 29.8 34.4 L 23.8 32.2 L 29.8 30 Z" fill="#fef08a" stroke="#b45309" stroke-width="1"/>
+  <path d="M 98 76 L 99.6 80.5 L 104 82 L 99.6 83.5 L 98 88 L 96.4 83.5 L 92 82 L 96.4 80.5 Z" fill="#bae6fd" stroke="#1d4ed8" stroke-width="0.9"/>
+</svg>

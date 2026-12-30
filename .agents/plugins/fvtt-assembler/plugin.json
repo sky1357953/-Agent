@@ -1,0 +1,12 @@
+{
+  "name": "fvtt-assembler",
+  "displayName": "FVTT 裝配師（巨集・AA・TMFX・特效包整合師）",
+  "description": "隸屬『總長』旗下【工程組】的『FVTT 裝配師』（同組：FVTT 工程師）。專責 Sequencer 巨集撰寫、Automated Animations / Token Magic FX 觸發設定、Data/特效/ 標準命名與自訂模組封裝（module.json＋資料庫註冊）以及實機測試清單。預設以繁體中文為主。",
+  "version": "1.1.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "請 FVTT 裝配師接手月華之光的 vfx_handoff，撰寫 Sequencer 巨集與實機測試清單",
+    "請 FVTT 裝配師規劃 Data/特效/ 的標準目錄結構與 module.json 資料庫註冊腳本",
+    "請 FVTT 裝配師設定寒冰錐的 Automated Animations 與 Token Magic FX 冰凍雕像效果"
+  ]
+}
