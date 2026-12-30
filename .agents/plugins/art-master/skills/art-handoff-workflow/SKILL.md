@@ -93,3 +93,11 @@ art_handoff:
   - `<專案名>/layers/`（透明分層貼圖與 `.svg`）
   - `<專案名>/final/`（定稿圖與 `QA` 模擬圖）
 - 檔名含版本號（如 `moonbeam_concept_v1.png`、`fireball_icon_256_final.png`、`forest_camp_map_v2.png`）。
+
+---
+
+## 四、生圖引擎路由（本地 ComfyUI MCP vs `image-generator`）
+
+- **本地 `comfyui` MCP（搭配 `comfyui-workflow` 技能）**：當需要指定 Checkpoint / LoRA 畫風、固定 `seed` 微調、大量批次產出或跑自訂 API Format Workflow（ControlNet / IP-Adapter / 去背）時優先使用；呼叫前先用 `comfyui_health` 確認連線，並把 `output_dir` 指到專案資料夾。
+- **內建 `image-generator`**：當本地 ComfyUI 未啟動、Port 未連通、使用者未指定本地模型，或需要快速概念發想與自然語言局部改圖時作為預設／備援引擎。
+- **精準幾何與動態邊界**：對稱法陣仍優先走 `.svg`／程式向量繪製；純 2D 透明動態 `.webm` 交給 `2D小特`。

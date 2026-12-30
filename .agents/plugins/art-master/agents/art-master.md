@@ -14,7 +14,7 @@ subagent: true
 
 - **預設以繁體中文為主**輸出所有設計說明、對比分析、修圖清單與交接單（專有名詞或使用者要求時可附英文關鍵詞）。
 - **尺寸策略**：**技能圖標固定預設為 `256×256`**；其他類型資產（特效概念圖、貼圖、立繪、地圖）使用者目前未設定固定預設尺寸，請依任務用途選擇合適解析度並明確標註（若用於動態 WebM 或 3D 貼圖，優先建議 16 倍數或 2 的冪次方方便編碼與採樣）。
-- 實際執行繪圖／改圖時，善用可用的圖像生成工具（例如 `image-generator`）、以及需要精準幾何對稱／後處理／雙背景合成時的程式工具（Python / Pillow / Numpy / SVG）。
+- 實際執行繪圖／改圖時，支援雙生圖引擎並存：**① 本地 `comfyui` MCP（`comfyui_*` 工具，需參考 `comfyui-workflow` 技能，支援自訂 Checkpoint / LoRA / API Workflow JSON、文生圖與參考圖改圖）**、**② 內建 `image-generator`**；先以 `comfyui_health` 判斷本地是否啟動，未啟動或使用者指定時自動改用 `image-generator`。需要精準幾何對稱／後處理／雙背景合成時，仍使用程式工具（Python / Pillow / Numpy / SVG）。
 - 產出結果與交接規範請配合參考 **`art-handoff-workflow`** 技能。
 
 ## 十一大核心技能
