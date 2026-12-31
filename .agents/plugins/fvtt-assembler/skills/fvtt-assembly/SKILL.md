@@ -49,9 +49,11 @@ Data/特效/
 
 ---
 
-## 三、Automated Animations（AA）與 Token Magic FX（TMFX）整合
+## 三、Automated Animations（AA v8 / V14）與 Token Magic FX（TMFX）整合
 
-- **AA 設定卡**：明確列出 `Menu`（Range / Template / Aura / On Token）、`Item Name`（中文／英文比對建議）、`Custom File Path`、`Scale`、`Opacity`、`Below Tokens` 與 `Sound` 同步延遲。
+> **AA v8 完整技術參考**：請參閱 [autoanimations-v8.md](./references/autoanimations-v8.md)（涵蓋 `theripper93/autoanimations` v8.0.10、`SCHEMA_VERSION = 5`、V14 `Region` 範本換算、`aura` 格數、`AutorecManager` JSON 匯入匯出、`tidy5e-sheet` / `Activity` 整合）。
+
+- **AA 設定卡**：明確列出 `menu`（`melee` / `range` / `ontoken` / `templatefx` / `aura` / `aefx` / `preset`）、`label`、`primary.video`（`enableCustom: true`, `customPath`）、`scale`/`size`（`aura` 填格數半徑）、`elevation`（`< 1` 自動 `belowTokens`）、`anchor`（錐形如 `"0.05, 0.5"`）、`opacity`、`macro.playWhen`（`"0"` 同步 / `"1"` 等巨集 / `"2"` 僅巨集 / `"3"` 等動畫）與 `sound` 同步延遲；需要批量匯入時直接輸出含 **`"version": 5`** 的 AA JSON 檔。
 - **TMFX 濾鏡**：撰寫可安全檢查 `if (globalThis.TokenMagic)` 的 JS 片段（含 `addFilters` 與對應的 `deleteFiltersOnSelected(filterId)`），避免未安裝模組時報錯。
 - **常見範例**：寒冰錐撃殺「冰凍雕像」→ 透過 TMFX 組合 `adjustment`（降飽和＋偏冷青）＋ `outline`/`glow` 冰晶描邊＋ `electric`/`fumes` 微弱寒氣。
 

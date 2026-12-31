@@ -32,7 +32,7 @@
 
 ## 二、【工程組】
 
-### 5. FVTT 裝配師（`fvtt-assembler`｜外掛目錄：`fvtt-assembler` v1.1.1）
+### 5. FVTT 裝配師（`fvtt-assembler`｜外掛目錄：`fvtt-assembler` v1.2.0）
 - **配套技能**：`fvtt-assembly`
 - **核心定位**：Sequencer 巨集撰寫、Automated Animations / Token Magic FX 觸發設定、`Data/特效/` 命名與自訂模組封裝（`module.json`＋`Sequencer.Database` 註冊）、實機測試清單。
 - **同組協作**：遇主控台報錯、模組衝突、相容性或效能異常時，直轉同組 `fvtt-engineer`。

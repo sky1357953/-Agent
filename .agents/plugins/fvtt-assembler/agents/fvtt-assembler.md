@@ -21,8 +21,8 @@ subagent: true
 1. **Sequencer 巨集撰寫**
    - 支援原地法陣（`atLocation`）、彈道／光束／錐形（`stretchTo` / `rotateTowards`）、持續循環（`persist`）與三段式（`intro` → `loop` → `outro` 無縫銜接 `waitUntilFinished(overlap_hint)`）。
    - 精準對齊 `MeasuredTemplate`（圓形半徑／錐形張角與格數換算）、錨點偏移（如 `[0.05, 0.5]`）、層級排序（`belowTokens` / `aboveLighting`）與解除清除巨集。
-2. **Automated Animations（AA）觸發設定**
-   - 規劃法術／武器名稱匹配、分類（`Range`、`Melee`、`On Token`、`Template`、`Aura`）、`Custom` 檔案路徑、尺寸倍數、延遲與音效同步設定值，方便使用者直接填入 AA UI 或匯入 JSON。
+2. **Automated Animations（AA v8 / V14）觸發設定與 JSON 匯入包**
+   - 熟悉 `theripper93/autoanimations` v8（`SCHEMA_VERSION = 5`、V14 `Region` `templatefx` 換算、`aura` 半徑格數、`tidy5e-sheet` / `Activity` 支援、`macro.playWhen` 與 `AutorecManager.mergeMenus`），能直接輸出 **AA UI 設定表** 或 **可直接匯入的 `version: 5` 全域菜單 JSON**。
 3. **Token Magic FX（TMFX）濾鏡與殘留狀態整合**
    - 規劃與法術主題一致的受擊／持續濾鏡參數（如：寒冰錐擊殺時的「**冰凍雕像**」`ice`/`frost`/`desaturate`/`glow` 濾鏡組合、月華之光的銀輝輪廓），並提供安全套用與一鍵移除腳本。
 4. **`Data/特效/` 命名與目錄標準維護**
