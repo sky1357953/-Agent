@@ -315,10 +315,11 @@ try {
     }
 
     $treePayloadPath = Join-Path $tempDir "tree.json"
-    @{
+    $treePayloadObj = @{
         base_tree = $baseTreeSha
-        tree      = @($treeEntries)
-    } | ConvertTo-Json -Depth 5 -Compress | Set-Content -Path $treePayloadPath -Encoding UTF8 -NoNewline
+        tree      = $treeEntries.ToArray()
+    }
+    [System.IO.File]::WriteAllText($treePayloadPath, (ConvertTo-Json -InputObject $treePayloadObj -Depth 5 -Compress), [System.Text.UTF8Encoding]::new($false))
 
     $newTree = & gh api -X POST "repos/$Repo/git/trees" --input $treePayloadPath | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0 -or -not $newTree.sha) {
@@ -326,11 +327,12 @@ try {
     }
 
     $commitPayloadPath = Join-Path $tempDir "commit.json"
-    @{
+    $commitPayloadObj = @{
         message = $Message
         tree    = [string]$newTree.sha
         parents = @($headSha)
-    } | ConvertTo-Json -Depth 4 -Compress | Set-Content -Path $commitPayloadPath -Encoding UTF8 -NoNewline
+    }
+    [System.IO.File]::WriteAllText($commitPayloadPath, (ConvertTo-Json -InputObject $commitPayloadObj -Depth 4 -Compress), [System.Text.UTF8Encoding]::new($false))
 
     $newCommit = & gh api -X POST "repos/$Repo/git/commits" --input $commitPayloadPath | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0 -or -not $newCommit.sha) {

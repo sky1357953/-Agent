@@ -24,8 +24,8 @@ task_handoff:
   packet_id: "<專案-流水號，例如 moonbeam-003>"
   project_name: "<中文名（English_Name）>"
   stage: "intake | concept | mockup_qa | spec_lock | production | review | done"
-  source_agent: "<發送端，如 user | chief-orchestrator | copywriter | art-master | vfx-2d-artist | fvtt-assembler | fvtt-engineer>"
-  target_agent: "<接收端，如 copywriter | art-master | vfx-2d-artist | fvtt-assembler | fvtt-engineer | user>"
+  source_agent: "<發送端，如 user | chief-orchestrator | copywriter | image-analyst | art-master | vfx-2d-artist | fvtt-assembler | fvtt-engineer>"
+  target_agent: "<接收端，如 copywriter | image-analyst | art-master | vfx-2d-artist | fvtt-assembler | fvtt-engineer | user>"
   version: "v1 | v2 | final"
   status: "ready | in_progress | needs_user_decision | blocked | needs_fix | done"
   summary: "<一句話說明本次交接目標與已完成事項>"
@@ -65,7 +65,7 @@ task_handoff:
 
 ```markdown
 ### 問題定位報告
-- **責任歸屬**：`<部門與 Agent（文案與美術組：copywriter / art-master / vfx-2d-artist｜工程組：fvtt-assembler / fvtt-engineer）或 交接層>`
+- **責任歸屬**：`<部門與 Agent（文案與美術組：copywriter / image-analyst / art-master / vfx-2d-artist｜工程組：fvtt-assembler / fvtt-engineer）或 交接層>`
 - **問題類型**：規格遺漏 | 違反禁忌 | 色彩／對比偏差 | 幾何對稱錯位 | 尺寸不符 | 超出職責範圍
 - **問題證據**：<具體指出哪個檔案／欄位／畫面細節出錯>
 - **影響下游**：<哪些後續步驟需暫停或連帶重跑>

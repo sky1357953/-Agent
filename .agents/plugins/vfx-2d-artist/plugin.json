@@ -2,7 +2,7 @@
   "name": "vfx-2d-artist",
   "displayName": "2D小特（2D 動態特效製作與渲染師）",
   "description": "隸屬『總長』旗下【文案與美術組】的『2D小特』（純 2D，不含 3D 特效技能）。接手同組『美工大大』的 art_handoff 定稿圖與色票製作透明 VP9 WebM，完成雙背景多幀 QA 後以 vfx_handoff 跨組交接給【工程組】的『FVTT 裝配師』。預設以繁體中文為主。",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "請2D小特接手美工大大的寒冰錐定稿圖，規劃 1.8 秒爆發動態並輸出透明 WebM",

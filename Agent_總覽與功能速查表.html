@@ -190,7 +190,7 @@
     <header>
       <div>
         <h1>Agent 總覽與功能速查表</h1>
-        <p class="subtitle">最後同步時間：2026-12-30 20:13（共 6 位 Agent｜忘記找誰時，永遠直接喊「總長，幫我點名」）</p>
+        <p class="subtitle">最後同步時間：2026-12-31 12:39（共 7 位 Agent｜忘記找誰時，永遠直接喊「總長，幫我點名」）</p>
       </div>
       <nav class="links">
         <a href="https://docs.google.com/spreadsheets/d/14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A/edit" target="_blank" rel="noopener">開啟 Google 試算表</a>
@@ -202,9 +202,9 @@
     <div class="toolbar">
       <input id="search" class="search-box" type="search" placeholder="搜尋名稱、技能、功能、FVTT、立繪、咒語...">
       <div class="chips">
-        <button class="chip active" data-dept="ALL">全部 (6)</button>
+        <button class="chip active" data-dept="ALL">全部 (7)</button>
         <button class="chip" data-dept="統籌中樞">統籌中樞 (1)</button>
-        <button class="chip" data-dept="文案與美術組">文案與美術組 (3)</button>
+        <button class="chip" data-dept="文案與美術組">文案與美術組 (4)</button>
         <button class="chip" data-dept="工程組">工程組 (2)</button>
       </div>
     </div>
@@ -233,13 +233,13 @@
         </td>
         <td><code>chief-orchestrator</code></td>
         <td><code>chief-orchestrator</code></td>
-        <td class="ver-cell">v1.3.0</td>
+        <td class="ver-cell">v1.4.0</td>
         <td class="skills-cell">agent-orchestration</td>
         <td>統籌兩大部門、統一 task_handoff 交接協議治理、問題歸因、主動提醒、新 Agent 納編與四端同步（不確定找誰直接喊總長）</td>
         <td class="muted-cell">協調、檢核與路由為主，不取代專責 Agent 直接產出專業成品</td>
         <td class="muted-cell">統管【文案與美術組】與【工程組】；接收 escalate_to_chief 並歸因轉派</td>
       </tr>
-      <tr data-dept="文案與美術組" data-search="文案與美術組 文案 copywriter vfx-2d-helper vfx-2d-prompt、vfx-description（[特效描述]）、spell-incantation（[寫魔法咒語]） 負責生圖／改圖提示詞、特效文字描述與魔法咒語撰寫；提示詞交給同組 art-master 生圖。 不繪圖產檔（交 art-master）；不做 2d/3d 動態特效（交 vfx-2d-artist）；不處理 fvtt 裝配或除錯（交【工程組】）。 —">
+      <tr data-dept="文案與美術組" data-search="文案與美術組 文案 copywriter vfx-2d-helper vfx-2d-prompt、vfx-description（[特效描述]）、spell-incantation（[寫魔法咒語]） 負責從文字需求撰寫生圖／改圖提示詞、特效文字描述與魔法咒語；提示詞交給同組 art-master 生圖。 不繪圖產檔（交 art-master）；不做圖片反推提示詞（交 image-analyst）；不做 2d/3d 動態特效（交 vfx-2d-artist）；不處理 fvtt 裝配或除錯（交【工程組】）。 —">
         <td><span class="dept-badge" style="--b-bg:rgba(79,70,229,0.20);--b-fg:#A5B4FC;--b-dot:#4F46E5">文案與美術組</span></td>
         <td class="name-cell">
           <div class="agent-name">文案</div>
@@ -247,13 +247,27 @@
         </td>
         <td><code>copywriter</code></td>
         <td><code>vfx-2d-helper</code></td>
-        <td class="ver-cell">v2.3.0</td>
+        <td class="ver-cell">v2.4.0</td>
         <td class="skills-cell">vfx-2d-prompt、vfx-description（[特效描述]）、spell-incantation（[寫魔法咒語]）</td>
-        <td>負責生圖／改圖提示詞、特效文字描述與魔法咒語撰寫；提示詞交給同組 art-master 生圖。</td>
-        <td class="muted-cell">不繪圖產檔（交 art-master）；不做 2D/3D 動態特效（交 vfx-2d-artist）；不處理 FVTT 裝配或除錯（交【工程組】）。</td>
+        <td>負責從文字需求撰寫生圖／改圖提示詞、特效文字描述與魔法咒語；提示詞交給同組 art-master 生圖。</td>
+        <td class="muted-cell">不繪圖產檔（交 art-master）；不做圖片反推提示詞（交 image-analyst）；不做 2D/3D 動態特效（交 vfx-2d-artist）；不處理 FVTT 裝配或除錯（交【工程組】）。</td>
         <td class="muted-cell">—</td>
       </tr>
-      <tr data-dept="文案與美術組" data-search="文案與美術組 美工大大 art-master art-master art-handoff-workflow 接收 文案 提示詞生圖／改圖（支援本地 comfyui mcp 生圖引擎與 image-generator 雙引擎並存）、雙背景 qa 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖。 — 下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／decal／地圖交跨組【工程組】fvtt-assembler。">
+      <tr data-dept="文案與美術組" data-search="文案與美術組 圖片分析師 image-analyst image-analyst image-to-prompt、style-dna-extract、image-diff-prompt 負責將使用者提供的圖片反推為「自然語言中文版（獨立列出）＋comfyui 英文 tag 版」雙輸出 ai 生圖／改圖提示詞，涵蓋單圖反推、純畫風 dna 與多圖分析、原圖對比改圖差異；每次分析預設附上給 art-master 的 task_handoff 交接包。 不實際生圖／改圖（交 art-master）；不從純文字創作 [特效描述] 或 [寫魔法咒語]（交 copywriter）；不做 2d/3d 動態特效（交 vfx-2d-artist）；不處理 fvtt 裝配或除錯（交【工程組】）。 下游：預設附 task_handoff 交同組 art-master；需文字敘事／咒語延伸時交同組 copywriter。">
+        <td><span class="dept-badge" style="--b-bg:rgba(79,70,229,0.20);--b-fg:#A5B4FC;--b-dot:#4F46E5">文案與美術組</span></td>
+        <td class="name-cell">
+          <div class="agent-name">圖片分析師</div>
+          <button class="copy-btn" data-copy="請圖片分析師協助：" title="複製呼叫詞">複製呼叫</button>
+        </td>
+        <td><code>image-analyst</code></td>
+        <td><code>image-analyst</code></td>
+        <td class="ver-cell">v1.0.0</td>
+        <td class="skills-cell">image-to-prompt、style-dna-extract、image-diff-prompt</td>
+        <td>負責將使用者提供的圖片反推為「自然語言中文版（獨立列出）＋ComfyUI 英文 Tag 版」雙輸出 AI 生圖／改圖提示詞，涵蓋單圖反推、純畫風 DNA 與多圖分析、原圖對比改圖差異；每次分析預設附上給 art-master 的 task_handoff 交接包。</td>
+        <td class="muted-cell">不實際生圖／改圖（交 art-master）；不從純文字創作 [特效描述] 或 [寫魔法咒語]（交 copywriter）；不做 2D/3D 動態特效（交 vfx-2d-artist）；不處理 FVTT 裝配或除錯（交【工程組】）。</td>
+        <td class="muted-cell">下游：預設附 task_handoff 交同組 art-master；需文字敘事／咒語延伸時交同組 copywriter。</td>
+      </tr>
+      <tr data-dept="文案與美術組" data-search="文案與美術組 美工大大 art-master art-master art-handoff-workflow 接收 文案 或 圖片分析師 提示詞生圖／改圖（支援本地 comfyui mcp 生圖引擎與 image-generator 雙引擎並存）、雙背景 qa 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖。 — 下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／decal／地圖交跨組【工程組】fvtt-assembler。">
         <td><span class="dept-badge" style="--b-bg:rgba(79,70,229,0.20);--b-fg:#A5B4FC;--b-dot:#4F46E5">文案與美術組</span></td>
         <td class="name-cell">
           <div class="agent-name">美工大大</div>
@@ -261,9 +275,9 @@
         </td>
         <td><code>art-master</code></td>
         <td><code>art-master</code></td>
-        <td class="ver-cell">v1.4.1</td>
+        <td class="ver-cell">v1.5.0</td>
         <td class="skills-cell">art-handoff-workflow</td>
-        <td>接收 文案 提示詞生圖／改圖（支援本地 comfyui MCP 生圖引擎與 image-generator 雙引擎並存）、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖。</td>
+        <td>接收 文案 或 圖片分析師 提示詞生圖／改圖（支援本地 comfyui MCP 生圖引擎與 image-generator 雙引擎並存）、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖。</td>
         <td class="muted-cell">—</td>
         <td class="muted-cell">下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／Decal／地圖交跨組【工程組】fvtt-assembler。</td>
       </tr>
@@ -275,7 +289,7 @@
         </td>
         <td><code>vfx-2d-artist</code></td>
         <td><code>vfx-2d-artist</code></td>
-        <td class="ver-cell">v1.1.0</td>
+        <td class="ver-cell">v1.1.1</td>
         <td class="skills-cell">vfx-2d-production</td>
         <td>純 2D 動態特效製作與 VP9 透明 .webm 渲染（嚴格不含任何 3D 特效技能）。</td>
         <td class="muted-cell">—</td>
@@ -289,7 +303,7 @@
         </td>
         <td><code>fvtt-assembler</code></td>
         <td><code>fvtt-assembler</code></td>
-        <td class="ver-cell">v1.1.0</td>
+        <td class="ver-cell">v1.1.1</td>
         <td class="skills-cell">fvtt-assembly</td>
         <td>Sequencer 巨集撰寫、Automated Animations / Token Magic FX 觸發設定、Data/特效/ 命名與自訂模組封裝（module.json＋Sequencer.Database 註冊）、實機測試清單。</td>
         <td class="muted-cell">—</td>
@@ -303,7 +317,7 @@
         </td>
         <td><code>fvtt-engineer</code></td>
         <td><code>fvtt-engineer</code></td>
-        <td class="ver-cell">v1.0.0</td>
+        <td class="ver-cell">v1.0.1</td>
         <td class="skills-cell">fvtt-troubleshooting</td>
         <td>專責處理 FVTT 內的各種問題——F12 主控台紅字除錯、模組衝突與 V12–V14 相容性、Canvas / WebGL / WebM 黑底與透明異常、效能掉幀、連線環境與世界資料健檢修復。</td>
         <td class="muted-cell">—</td>

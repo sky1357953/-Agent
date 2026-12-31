@@ -50,8 +50,8 @@ art_handoff:
     - "<禁止事項，如不可過白遮擋棋子>"
 ```
 
-### 與上游 `文案`（`copywriter` / `vfx-2d-helper`）及『總長』（`chief-orchestrator`）對接規則
-- 若使用者已先請 **`文案`** 開出提示詞包，或收到來自 `總長` 的 `task_handoff` 信封，美工大大必須直接沿用其中的 `project_name`、`style_lock`、`palette`、`layout`、`prompts` 與 `constraints` 開始繪圖，不可推翻已確認條件。
+### 與上游 `文案`（`copywriter`）、`圖片分析師`（`image-analyst`）及『總長』（`chief-orchestrator`）對接規則
+- 若使用者已先請 **`文案`** 或 **`圖片分析師`** 開出提示詞包，或收到來自 `總長` 的 `task_handoff` 信封，美工大大必須直接沿用其中的 `project_name`、`style_lock`、`palette`、`layout`、`prompts`（含 `comfyui_tags_en` / `negative_en`，走本地 ComfyUI 時優先採用）、`style_dna` / `diff_plan` 與 `constraints` 開始繪圖，不可推翻已確認條件。
 - 若使用者直接先找美工大大畫圖，美工大大完成定稿後，主動補上上述 **「美術定稿交接單」**，讓後續**專門製作特效的 Agent（待建）**可直接接手動態製作（不再重複詢問需求）。
 - **回報總長規則**：凡遇阻塞（`blocked`）、上游提示詞矛盾、需使用者拍板的多方案比較（`needs_user_decision`），或超出美術職責範圍的工作（如 WebM 動態特效製作），於交接單外附上 `escalate_to_chief: { needed: true, reason: "<具體原因>" }` 交由 `chief-orchestrator`（總長）協調、歸因或提醒建置專責特效 Agent。
 

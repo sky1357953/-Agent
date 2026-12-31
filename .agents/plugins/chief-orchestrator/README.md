@@ -1,9 +1,9 @@
 # 總長（跨 Agent 協調與對接中樞）
 
-統籌兩大部門、共 **6 位 Agent** 的可重複呼叫外掛，以**「跨組零誤差對接」**為最核心任務，預設以**繁體中文為主**輸出。
+統籌兩大部門、共 **7 位 Agent** 的可重複呼叫外掛，以**「跨組零誤差對接」**為最核心任務，預設以**繁體中文為主**輸出。
 
 ## 部門編制
-- **【文案與美術組】**：`文案`（`vfx-2d-helper`）→ `美工大大`（`art-master`）→ `2D小特`（`vfx-2d-artist`，純 2D）
+- **【文案與美術組】**：`文案`（`vfx-2d-helper`）/ `圖片分析師`（`image-analyst`）→ `美工大大`（`art-master`）→ `2D小特`（`vfx-2d-artist`，純 2D）
 - **【工程組】**：`FVTT 裝配師`（`fvtt-assembler`）↔ `FVTT 工程師`（`fvtt-engineer`）
 
 ## 四端同步（試算表 ＋ 本機 HTML ＋ GitHub ＋ Google Drive）
