@@ -102,7 +102,7 @@ foreach ($line in $regLines) {
             $cur.core = CleanMd $Matches[1]
         } elseif ($line -match '^-\s+\*\*嚴格邊界\*\*：\s*(.+)$') {
             $cur.boundary = CleanMd $Matches[1]
-        } elseif ($line -match '^-\s+\*\*(上游\s*/\s*下游|下游|上游|同組協作|跨組上報)\*\*：\s*(.+)$') {
+        } elseif ($line -match '^-\s+\*\*(上游\s*/\s*下游|下游|上游|同組協作|跨組上報|獨立性)\*\*：\s*(.+)$') {
             $part = "$($Matches[1].Trim())：$(CleanMd $Matches[2])"
             if ($cur.handoff) { $cur.handoff += "；$part" } else { $cur.handoff = $part }
         }
@@ -126,6 +126,7 @@ if (-not $SkipHtml) {
         "統籌中樞"   = @{ bg = "#FEF3C7"; badge = "#D97706"; darkBg = "rgba(217,119,6,0.18)"; darkFg = "#FCD34D" }
         "文案與美術組" = @{ bg = "#EEF2FF"; badge = "#4F46E5"; darkBg = "rgba(79,70,229,0.20)"; darkFg = "#A5B4FC" }
         "工程組"     = @{ bg = "#ECFDF5"; badge = "#059669"; darkBg = "rgba(5,150,105,0.20)"; darkFg = "#6EE7B7" }
+        "獨立編制"   = @{ bg = "#F1F5F9"; badge = "#475569"; darkBg = "rgba(100,116,139,0.22)"; darkFg = "#CBD5E1" }
     }
     $depts = @($agents | Select-Object -ExpandProperty dept -Unique)
     $filterBtns = New-Object System.Collections.Generic.List[string]
@@ -511,6 +512,7 @@ try {
             "統籌中樞"   { "#FEF3C7" }
             "文案與美術組" { "#EEF2FF" }
             "工程組"     { "#ECFDF5" }
+            "獨立編制"   { "#F1F5F9" }
             default      { "#F8FAFC" }
         }
         [void](Invoke-GSheetsRetry -GArgs @("mutate", "format", $SpreadsheetId, "--sheet-id", "0", "--start-row", "$r0", "--end-row", "$r1", "--start-col", "0", "--end-col", "9", "--bg-color", $bg, "--wrap"))

@@ -12,17 +12,19 @@
 | 文案與美術組 | **2D小特** | `vfx-2d-artist` | 純 2D 動態特效製作與 VP9 透明 `.webm` 渲染（嚴格不含任何 3D 特效技能）。 |
 | 工程組 | **FVTT 裝配師** | `fvtt-assembler` | Sequencer 巨集撰寫、Automated Animations / Token Magic FX 觸發設定、`Data/特效/` 命名與自訂模組封裝（`module.json`＋`Sequencer.Database` 註冊）、實機測試清單。 |
 | 工程組 | **FVTT 工程師** | `fvtt-engineer` | 專責處理 FVTT 內的各種問題——F12 主控台紅字除錯、模組衝突與 V12–V14 相容性、Canvas / WebGL / WebM 黑底與透明異常、效能掉幀、連線環境與世界資料健檢修復。 |
+| 獨立編制 | **審查者** | `code-reviewer` | 獨立唯讀資深程式碼審查者（Code Reviewer）；只在實作完成或準備提交 PR 時觸發，對照需求／驗收標準與 `git diff` 抓出 Bug、安全漏洞與本次變更引入的技術債；含 `P0`/`P1` 判 `REQUEST_CHANGES`，僅 `P2` 提醒或無問題維持 `APPROVE`。 |
 
 > 忘記有誰時，永遠只要喊 **「總長，幫我點名」** 或 **「總長，這個該找誰？」** 即可！
 
 ## 目錄結構
-- `.agents/skills/`：展開自全部 Agent 的技能（共 **11** 項），供 Antigravity 遠端環境自動載入。
-- `.agents/plugins/`：完整 Agent 外掛鏡像（共 **7** 個外掛，含 `agents/*.md`、`plugin.json`、`assets/logo.svg`、`scripts/`）。
+- `.agents/skills/`：展開自全部 Agent 的技能（共 **14** 項），供 Antigravity 遠端環境自動載入。
+- `.agents/plugins/`：完整 Agent 外掛鏡像（共 **8** 個外掛，含 `agents/*.md`、`plugin.json`、`assets/logo.svg`、`scripts/`）。
 - `AGENTS.md`：遠端工作階段入口規則，總覽『總長』與各部門 Agent 分工。
 
 ## 已納管外掛
 - `art-master`
 - `chief-orchestrator`
+- `code-reviewer`
 - `fvtt-assembler`
 - `fvtt-engineer`
 - `image-analyst`
@@ -32,10 +34,13 @@
 ## 已展開技能（`.agents/skills/`）
 - `agent-orchestration (chief-orchestrator)`
 - `art-handoff-workflow (art-master)`
+- `diff-and-acceptance-review (code-reviewer)`
 - `fvtt-assembly (fvtt-assembler)`
 - `fvtt-troubleshooting (fvtt-engineer)`
 - `image-diff-prompt (image-analyst)`
 - `image-to-prompt (image-analyst)`
+- `perf-resource-and-test-audit (code-reviewer)`
+- `security-and-boundary-audit (code-reviewer)`
 - `spell-incantation (vfx-2d-helper)`
 - `style-dna-extract (image-analyst)`
 - `vfx-2d-production (vfx-2d-artist)`

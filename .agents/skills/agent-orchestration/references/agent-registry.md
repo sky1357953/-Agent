@@ -1,7 +1,7 @@
 # 總長旗下 Agent 名冊與部門編制圖（Agent Registry）
 
 > **維護者**：`總長`（`chief-orchestrator` v1.5.0）
-> **現行編制**：兩大部門・共 **7 位 Agent**（含總長）。
+> **現行編制**：總長統管 **2 大部門・7 位 Agent（含總長）** ＋ **獨立編制 1 位（不受總長管轄）** ＝ 全體共 **8 位 Agent**。
 
 ---
 
@@ -44,13 +44,24 @@
 
 ---
 
-## 三、待觀察選配缺口
+## 三、【獨立編制】
+> **獨立於『總長』管轄之外**：本區 Agent 僅因全體 Agent 雲端同步（GitHub／Google Drive）、速查表與每日健檢需求列管，**不由總長派工、不使用 `task_handoff` / `escalate_to_chief`**。
+
+### 7. 審查者（`code-reviewer`｜外掛目錄：`code-reviewer` v1.0.0）
+- **配套技能**：`diff-and-acceptance-review`、`security-and-boundary-audit`、`perf-resource-and-test-audit`
+- **核心定位**：**獨立唯讀**資深程式碼審查者（Code Reviewer）；只在實作完成或準備提交 PR 時觸發，對照需求／驗收標準與 `git diff` 抓出 Bug、安全漏洞與本次變更引入的技術債；含 `P0`/`P1` 判 `REQUEST_CHANGES`，僅 `P2` 提醒或無問題維持 `APPROVE`。
+- **嚴格邊界**：嚴禁修改任何檔案、不親自重寫專案、不報 linter/formatter 排版問題、不提與本次變更無關的重構、無問題直接 `APPROVE` 不硬湊建議。
+- **獨立性**：獨立於『總長』之外，由使用者直接呼叫，唯讀輸出審查結論與未驗證範圍。
+
+---
+
+## 四、待觀察選配缺口
 1. **音效師（SFX）**：需要時可歸入【文案與美術組】，產出音效提示詞與規格交【工程組】`fvtt-assembler` 綁定。
 2. **3D 特效師**：未來確認要做 Blender / Three.js / WebGL 3D 特效時再獨立納編（絕不混入 `vfx-2d-artist`）。
 
 ---
 
-## 四、跨組對接拓撲
+## 五、跨組對接拓撲
 
 - **`總長（chief-orchestrator）`** 統管：
   - **【文案與美術組】**：`文案` / `圖片分析師` → `美工大大` → `2D小特`（`圖片分析師` 亦可將視覺分析交 `文案` 延伸描述／咒語）
@@ -58,10 +69,12 @@
 - **跨組交接通道**：
   - `美工大大`（`256×256` 圖標 / Decal / 地圖）＋ `2D小特`（`vfx_handoff` / `.webm`）→ **`FVTT 裝配師`**
   - **`FVTT 工程師`** 發現素材端缺陷／任何跨組衝突 → `escalate_to_chief` → **`總長`** 歸因轉派
+- **獨立編制（不經總長）**：
+  - **`審查者`（`code-reviewer`）**：獨立唯讀審查 PR / `git diff`，由使用者直接觸發
 
 ---
 
-## 五、四端同步目標（試算表 ＋ 本機 HTML ＋ GitHub ＋ Google Drive）
+## 六、四端同步目標（試算表 ＋ 本機 HTML ＋ GitHub ＋ Google Drive）
 - **Google 試算表（`Agent 總覽與功能速查表`）**：https://docs.google.com/spreadsheets/d/14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A/edit（ID：`14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A`，分頁：`Agent 名冊`）
 - **本機離線速查表（`.html`，免 Excel）**：`C:\Users\傅宗昱\.gemini\antigravity\plugin_data\chief-orchestrator\Agent_總覽與功能速查表.html`
   - 腳本：`scripts/sync_agent_sheet.ps1`（自動由本名冊動態產生並同時更新 Google 試算表與本機 `.html`）

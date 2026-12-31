@@ -12,6 +12,7 @@
 | 文案與美術組 | **2D小特** | `vfx-2d-artist` | 純 2D 動態特效製作與 VP9 透明 `.webm` 渲染（嚴格不含任何 3D 特效技能）。 |
 | 工程組 | **FVTT 裝配師** | `fvtt-assembler` | Sequencer 巨集撰寫、Automated Animations / Token Magic FX 觸發設定、`Data/特效/` 命名與自訂模組封裝（`module.json`＋`Sequencer.Database` 註冊）、實機測試清單。 |
 | 工程組 | **FVTT 工程師** | `fvtt-engineer` | 專責處理 FVTT 內的各種問題——F12 主控台紅字除錯、模組衝突與 V12–V14 相容性、Canvas / WebGL / WebM 黑底與透明異常、效能掉幀、連線環境與世界資料健檢修復。 |
+| 獨立編制 | **審查者** | `code-reviewer` | 獨立唯讀資深程式碼審查者（Code Reviewer）；只在實作完成或準備提交 PR 時觸發，對照需求／驗收標準與 `git diff` 抓出 Bug、安全漏洞與本次變更引入的技術債；含 `P0`/`P1` 判 `REQUEST_CHANGES`，僅 `P2` 提醒或無問題維持 `APPROVE`。 |
 
 ## 主動提醒規則
 - 若使用者問「點名 / 有哪些 Agent / 速查表 / 該找誰」，請即時讀取 `.agents/skills/agent-orchestration/references/agent-registry.md` 並以表格列出最新全員。
@@ -25,6 +26,7 @@
 ## 旗下外掛位置
 - `.agents/plugins/art-master/`
 - `.agents/plugins/chief-orchestrator/`
+- `.agents/plugins/code-reviewer/`
 - `.agents/plugins/fvtt-assembler/`
 - `.agents/plugins/fvtt-engineer/`
 - `.agents/plugins/image-analyst/`

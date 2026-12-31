@@ -1,0 +1,12 @@
+{
+  "name": "code-reviewer",
+  "displayName": "審查者（獨立唯讀程式碼審查師）",
+  "description": "完全獨立的唯讀資深程式碼審查者（Code Reviewer，不受『總長』管轄）。只在實作完成或準備提交 PR 時觸發，對照需求／驗收標準與 git diff 抓出 Bug、安全漏洞、邊界問題與本次變更引入的技術債；P0/P1 退回 REQUEST_CHANGES，僅 P2 提醒或無問題則 APPROVE，嚴禁修改任何檔案或硬湊建議。預設以繁體中文為主。",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "請審查者對照這些驗收條件審查目前的 git diff，抓出 P0/P1/P2 問題並給出結論",
+    "這批 PR 修改準備提交了，請審查者做資安權限、邊界條件與資源釋放檢查",
+    "請審查者只針對本次變更的測試覆蓋率與新增技術債進行唯讀審查"
+  ]
+}

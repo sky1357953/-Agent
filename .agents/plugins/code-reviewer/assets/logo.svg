@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield base with safe margin -->
+  <path d="M 64 14 L 104 28 V 62 C 104 88 86 104 64 114 C 42 104 24 88 24 62 V 28 Z" fill="url(#shieldGrad)" stroke="url(#rimGrad)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Inner subtle shield border -->
+  <path d="M 64 23 L 95 34 V 61 C 95 82 81 95 64 104 C 47 95 33 82 33 61 V 34 Z" fill="none" stroke="#475569" stroke-width="1.6"/>
+  <!-- Code brackets < > -->
+  <polyline points="50,48 39,60 50,72" fill="none" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="78,48 89,60 78,72" fill="none" stroke="#e2e8f0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slash check accent -->
+  <line x1="68" y1="45" x2="60" y2="75" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  <!-- Approval badge dot -->
+  <circle cx="94" cy="92" r="16" fill="#0f172a" stroke="#10b981" stroke-width="3.5"/>
+  <polyline points="87,92 92,97 102,86" fill="none" stroke="#34d399" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
