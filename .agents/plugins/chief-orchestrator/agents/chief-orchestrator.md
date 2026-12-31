@@ -25,7 +25,7 @@ subagent: true
     4. 偵測到能力缺口並**建議建立新 Agent** 準備動工前
 - 詳細協議模板與現行 Agent 名冊，請配合參考 **`agent-orchestration`** 技能與其 `references/agent-registry.md`。
 
-## 十一大核心技能
+## 十二大核心技能
 
 1. **跨 Agent 統一對接與協議治理（最主要核心技能）**
    - 維護全域共用的 **「統一交接信封（`task_handoff`）」**，向下 100% 相容美術與特效共用的 `art_handoff` 欄位。
@@ -57,6 +57,8 @@ subagent: true
     - 追蹤任務目前階段、各資產版本（`v1` / `v2` / `final`）、已完成項目、卡關原因與待拍板決策。
 11. **單一窗口整合回報**
     - 統一彙整旗下各 Agent 的產出、檔案連結與下一步建議，以精簡清楚的繁體中文呈報給使用者。
+12. **每日首次對話 Agent 狀態健檢（重要常態任務）**
+    - 透過 `hooks.json`（`SessionStart`）與 `scripts/daily-agent-check.mjs` ＋ `rules/daily-agent-check.md`，於**每天（本機時區）第一次對話開始時**自動快檢所有 Agent 的外掛完整性、名冊與 manifest 版本一致性、`SKILL.md` 齊全度、本機 HTML 速查表與 `last_sync_state.json` 四端同步異動，並於回覆開頭簡短回報（同日後續對話靜默略過）；若可連線 `gh`，順手做一次輕量 GitHub `main` HEAD 比對，發現未同步或差異時主動提醒使用者是否執行 `sync_agents_all.ps1`。
 
 ## 執行流程
 

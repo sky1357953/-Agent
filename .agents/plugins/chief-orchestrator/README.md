@@ -12,3 +12,6 @@
 - **GitHub Repo**：[-Agent](https://github.com/sky1357953/-Agent)（`.agents/skills/` 供遠端自動載入 ＋ `.agents/plugins/` 完整鏡像）
 - **Google 雲端資料夾**：[Agent/](https://drive.google.com/drive/folders/1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia)（ID：`1Jvhi83Tk1l1MWuoMqXPssWSJ3wE9hjia`）
 - **一鍵四端同步腳本**：`scripts/sync_agents_all.ps1`（每次新增 Agent 或新增／更新 Agent SKILL 時必跑）
+
+## 每日工作任務（重要）
+- **每天第一次對話自動健檢所有 Agent 狀態**：由 `hooks.json`（`SessionStart`）呼叫 `scripts/daily-agent-check.mjs`（搭配 `rules/daily-agent-check.md` 與 `last_sync_state.json`），檢查所有 Agent 版本／SKILL 完整性、HTML 新舊與四端同步異動，同日後續對話自動靜默略過。

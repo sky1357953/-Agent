@@ -100,3 +100,16 @@ task_handoff:
    ```
 
 > **常態同步規則**：不僅是新增 Agent，**每次新增、修改或補充任何旗下 Agent 的 `SKILL.md`、`agents/*.md`、`references/*`、`plugin.json` 或設定檔後**，一律執行 `sync_agents_all.ps1` 同步更新上述四處（試算表、本機 `.html`、GitHub、Google Drive）。
+
+---
+
+## 六、每日首次對話 Agent 狀態健檢（重要常態任務）
+
+- **自動觸發**：由 `hooks.json`（`SessionStart`）執行 `scripts/daily-agent-check.mjs`（紀錄於 `plugin_data/chief-orchestrator/daily_check_state.json`），**每個日曆日僅於第一次對話觸發一次**，同日後續對話輸出 `{}` 靜默略過。
+- **檢查項目**：
+  1. 本機名冊內所有 Agent 的外掛目錄、`plugin.json` 格式、`version` 與 `agent-registry.md` 一致性、`agents/*.md` 與 `skills/*/SKILL.md` 齊全度（含偵測未登記技能）。
+  2. 本機離線速查表 `Agent_總覽與功能速查表.html` 是否新於 `agent-registry.md`。
+  3. 透過 `last_sync_state.json`（由三支同步腳本呼叫 `scripts/update_sync_state.ps1` 更新）偵測本機是否有**同步後新增的異動**。
+  4. 若當前環境可用 `gh`，順手唯讀查詢 `gh api repos/sky1357953/-Agent/git/ref/heads/main` 比對遠端 commit SHA。
+- **回報原則**：於該回合回覆開頭以 3–6 行精簡簡報呈現結果（不阻斷使用者原本任務）；發現異常或未同步時主動詢問是否修復／同步，未獲確認前絕不擅自覆蓋遠端或本機。
+- **手動複檢**：`node "C:\Users\傅宗昱\.gemini\config\plugins\chief-orchestrator\scripts\daily-agent-check.mjs" --force --dry-run --json`

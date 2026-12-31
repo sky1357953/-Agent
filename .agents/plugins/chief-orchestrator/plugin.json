@@ -1,8 +1,8 @@
 {
   "name": "chief-orchestrator",
   "displayName": "總長（跨 Agent 協調與對接中樞）",
-  "description": "統籌兩大部門、七人團隊的總指揮『總長』：旗下【文案與美術組】（文案・圖片分析師・美工大大・2D小特）與【工程組】（FVTT 裝配師・FVTT 工程師），負責跨組對接、派工路由、問題定位與新 Agent 納編，預設以繁體中文為主。",
-  "version": "1.4.0",
+  "description": "統籌兩大部門、七人團隊的總指揮『總長』：旗下【文案與美術組】（文案・圖片分析師・美工大大・2D小特）與【工程組】（FVTT 裝配師・FVTT 工程師），負責跨組對接、派工路由、問題定位、每日首次對話 Agent 狀態健檢與新 Agent 納編，預設以繁體中文為主。",
+  "version": "1.5.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "請總長盤點【文案與美術組】與【工程組】全體 7 位 Agent 的分工與對接狀態",

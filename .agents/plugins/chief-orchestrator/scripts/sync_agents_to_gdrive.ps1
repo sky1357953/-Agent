@@ -305,6 +305,10 @@ if (-not $DryRun) {
         files        = $manifest
     }
     $outObj | ConvertTo-Json -Depth 6 | Set-Content -Path $ManifestPath -Encoding UTF8
+    $stateScript = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "update_sync_state.ps1"
+    if (Test-Path $stateScript) {
+        & $stateScript -Target "gdrive" -PluginsRoot $PluginsRoot -RegistryPath $RegistryPath
+    }
 }
 
 Write-Host ""

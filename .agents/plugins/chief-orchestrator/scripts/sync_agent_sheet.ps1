@@ -525,6 +525,10 @@ try {
     [void](Invoke-GSheetsRetry -GArgs @("mutate", "borders", $SpreadsheetId, "--sheet-id", "0", "--start-row", "0", "--end-row", "$agentEndRow", "--start-col", "0", "--end-col", "9", "--style", "SOLID", "--color", "#CBD5E1"))
     [void](Invoke-GSheetsRetry -GArgs @("mutate", "borders", $SpreadsheetId, "--sheet-id", "0", "--start-row", "$noteHeaderRow", "--end-row", "$totalRows", "--start-col", "0", "--end-col", "9", "--style", "SOLID", "--color", "#CBD5E1"))
     Write-Host "[SHEET] 已完成格式與框線同步：$sheetUrl"
+    $stateScript = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "update_sync_state.ps1"
+    if (Test-Path $stateScript) {
+        & $stateScript -Target "sheet" -RegistryPath $RegistryPath
+    }
 } finally {
     Remove-Item -Path $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
 }

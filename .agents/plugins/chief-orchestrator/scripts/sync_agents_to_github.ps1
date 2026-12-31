@@ -277,6 +277,10 @@ if ($extraRemote.Count -gt 0) {
 
 if ($toUpload.Count -eq 0) {
     Write-Host "GitHub 已是最新狀態，無需建立 commit。"
+    $stateScript = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "update_sync_state.ps1"
+    if (Test-Path $stateScript) {
+        & $stateScript -Target "github" -Commit $headSha -PluginsRoot $PluginsRoot -RegistryPath $RegistryPath
+    }
     exit 0
 }
 
@@ -355,6 +359,10 @@ try {
     Write-Host "Commit: $($newCommit.sha)"
     Write-Host "網址:   https://github.com/$Repo/tree/$Branch"
     Write-Host "新增/更新: $($toUpload.Count) | 未變: $unchangedCount"
+    $stateScript = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "update_sync_state.ps1"
+    if (Test-Path $stateScript) {
+        & $stateScript -Target "github" -Commit ([string]$newCommit.sha) -PluginsRoot $PluginsRoot -RegistryPath $RegistryPath
+    }
 } finally {
     if (Test-Path $tempDir) {
         Remove-Item -Path $tempDir -Recurse -Force -ErrorAction SilentlyContinue

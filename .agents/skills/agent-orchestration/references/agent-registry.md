@@ -1,6 +1,6 @@
 # 總長旗下 Agent 名冊與部門編制圖（Agent Registry）
 
-> **維護者**：`總長`（`chief-orchestrator` v1.4.0）
+> **維護者**：`總長`（`chief-orchestrator` v1.5.0）
 > **現行編制**：兩大部門・共 **7 位 Agent**（含總長）。
 
 ---
