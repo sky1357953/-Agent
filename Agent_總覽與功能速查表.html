@@ -190,7 +190,7 @@
     <header>
       <div>
         <h1>Agent 總覽與功能速查表</h1>
-        <p class="subtitle">最後同步時間：2026-12-31 15:24（共 8 位 Agent｜忘記找誰時，永遠直接喊「總長，幫我點名」）</p>
+        <p class="subtitle">最後同步時間：2027-01-01 22:52（共 8 位 Agent｜忘記找誰時，永遠直接喊「總長，幫我點名」）</p>
       </div>
       <nav class="links">
         <a href="https://docs.google.com/spreadsheets/d/14OfHq-VsKiqzNdm4FdmEXyhCIBuWIMFfGCiQZDN4D3A/edit" target="_blank" rel="noopener">開啟 Google 試算表</a>
@@ -268,7 +268,7 @@
         <td class="muted-cell">不實際生圖／改圖（交 art-master）；不從純文字創作 [特效描述] 或 [寫魔法咒語]（交 copywriter）；不做 2D/3D 動態特效（交 vfx-2d-artist）；不處理 FVTT 裝配或除錯（交【工程組】）。</td>
         <td class="muted-cell">下游：預設附 task_handoff 交同組 art-master；需文字敘事／咒語延伸時交同組 copywriter。</td>
       </tr>
-      <tr data-dept="文案與美術組" data-search="文案與美術組 美工大大 art-master art-master art-handoff-workflow 接收 文案 或 圖片分析師 提示詞生圖／改圖（支援本地 comfyui mcp 生圖引擎與 image-generator 雙引擎並存）、雙背景 qa 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖。 — 下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／decal／地圖交跨組【工程組】fvtt-assembler。">
+      <tr data-dept="文案與美術組" data-search="文案與美術組 美工大大 art-master art-master art-handoff-workflow、comfyui-seamless-floor（[用comfyui生成無縫地板]） 接收 文案 或 圖片分析師 提示詞生圖／改圖（支援本地 comfyui mcp 生圖引擎與 image-generator 雙引擎並存）、雙背景 qa 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖、comfyui 原生無縫地板生成與工作流調適（[用comfyui生成無縫地板]）。 無縫地板 — 下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／decal／地圖／無縫地板交跨組【工程組】fvtt-assembler。">
         <td><span class="dept-badge" style="--b-bg:rgba(79,70,229,0.20);--b-fg:#A5B4FC;--b-dot:#4F46E5">文案與美術組</span></td>
         <td class="name-cell">
           <div class="agent-name">美工大大</div>
@@ -276,11 +276,11 @@
         </td>
         <td><code>art-master</code></td>
         <td><code>art-master</code></td>
-        <td class="ver-cell">v1.5.0</td>
-        <td class="skills-cell">art-handoff-workflow</td>
-        <td>接收 文案 或 圖片分析師 提示詞生圖／改圖（支援本地 comfyui MCP 生圖引擎與 image-generator 雙引擎並存）、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖。</td>
+        <td class="ver-cell">v1.6.0</td>
+        <td class="skills-cell">art-handoff-workflow、comfyui-seamless-floor（[用ComfyUI生成無縫地板]）</td>
+        <td>接收 文案 或 圖片分析師 提示詞生圖／改圖（支援本地 comfyui MCP 生圖引擎與 image-generator 雙引擎並存）、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、256&#215;256 技能圖標、正俯視戰鬥地圖、ComfyUI 原生無縫地板生成與工作流調適（[用ComfyUI生成無縫地板]）。</td>
         <td class="muted-cell">—</td>
-        <td class="muted-cell">下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／Decal／地圖交跨組【工程組】fvtt-assembler。</td>
+        <td class="muted-cell">下游：動態層附 art_handoff 交同組 vfx-2d-artist；靜態實戰圖標／Decal／地圖／無縫地板交跨組【工程組】fvtt-assembler。</td>
       </tr>
       <tr data-dept="文案與美術組" data-search="文案與美術組 2d小特 vfx-2d-artist vfx-2d-artist vfx-2d-production 純 2d 動態特效製作與 vp9 透明 .webm 渲染（嚴格不含任何 3d 特效技能）。 — 上游 / 下游：接手同組 art-master 的 art_handoff → 完成渲染與雙背景 qa 後，以 vfx_handoff 跨組交給【工程組】fvtt-assembler。">
         <td><span class="dept-badge" style="--b-bg:rgba(79,70,229,0.20);--b-fg:#A5B4FC;--b-dot:#4F46E5">文案與美術組</span></td>

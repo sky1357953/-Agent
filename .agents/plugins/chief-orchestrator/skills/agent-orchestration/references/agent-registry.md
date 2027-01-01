@@ -18,10 +18,10 @@
 - **嚴格邊界**：不實際生圖／改圖（交 `art-master`）；不從純文字創作 `[特效描述]` 或 `[寫魔法咒語]`（交 `copywriter`）；不做 2D/3D 動態特效（交 `vfx-2d-artist`）；不處理 FVTT 裝配或除錯（交【工程組】）。
 - **下游**：預設附 `task_handoff` 交同組 `art-master`；需文字敘事／咒語延伸時交同組 `copywriter`。
 
-### 3. 美工大大（`art-master`｜外掛目錄：`art-master` v1.5.0）
-- **配套技能**：`art-handoff-workflow`
-- **核心定位**：接收 `文案` 或 `圖片分析師` 提示詞生圖／改圖（支援本地 `comfyui` MCP 生圖引擎與 `image-generator` 雙引擎並存）、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、`256×256` 技能圖標、正俯視戰鬥地圖。
-- **下游**：動態層附 `art_handoff` 交同組 `vfx-2d-artist`；靜態實戰圖標／Decal／地圖交跨組【工程組】`fvtt-assembler`。
+### 3. 美工大大（`art-master`｜外掛目錄：`art-master` v1.6.0）
+- **配套技能**：`art-handoff-workflow`、`comfyui-seamless-floor`（`[用ComfyUI生成無縫地板]`）
+- **核心定位**：接收 `文案` 或 `圖片分析師` 提示詞生圖／改圖（支援本地 `comfyui` MCP 生圖引擎與 `image-generator` 雙引擎並存）、雙背景 QA 定裝、分層貼圖、角色立繪製作與修改、`256×256` 技能圖標、正俯視戰鬥地圖、ComfyUI 原生無縫地板生成與工作流調適（`[用ComfyUI生成無縫地板]`）。
+- **下游**：動態層附 `art_handoff` 交同組 `vfx-2d-artist`；靜態實戰圖標／Decal／地圖／無縫地板交跨組【工程組】`fvtt-assembler`。
 
 ### 4. 2D小特（`vfx-2d-artist`｜外掛目錄：`vfx-2d-artist` v1.1.1）
 - **配套技能**：`vfx-2d-production`
